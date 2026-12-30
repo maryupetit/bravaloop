@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAVALOOP — Discover more. Experience Brava.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #183F46;
+      --sage: #668C89;
+      --mist: #D5DED5;
+      --beige: #E9DCC6;
+      --terracotta: #B87955;
+      --cream: #F6F1E7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--beige);
+      color: var(--teal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 6%;
+      background: rgba(233, 220, 198, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(24, 63, 70, 0.08);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--teal);
+    }
+
+    .logo-wrap img {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .logo-wrap span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--teal);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 1.75rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--terracotta); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 6% 4rem;
+      overflow: hidden;
+      background-color: var(--teal);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(24,63,70,0.82) 0%, rgba(24,63,70,0.38) 60%, rgba(24,63,70,0.18) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      color: var(--cream);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mist);
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.75rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--mist);
+      margin-bottom: 2.2rem;
+      max-width: 460px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #a16645;
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 5.5rem 6%;
+    }
+
+    .section-head {
+      max-width: 620px;
+      margin-bottom: 3rem;
+    }
+
+    .section-head .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    /* Loops Grid */
+    .loops-bg { background-color: var(--cream); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--beige);
+      border: 1px solid rgba(24, 63, 70, 0.08);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #2f5258;
+    }
+
+    /* Moodboard */
+    .moodboard-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .moodboard-img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 20px 50px rgba(24, 63, 70, 0.12);
+    }
+
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      background: var(--cream);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Waitlist */
+    .waitlist {
+      background-color: var(--teal);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .waitlist h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .waitlist p {
+      color: var(--mist);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      font-size: 0.98rem;
+    }
+
+    .waitlist-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.9rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 222, 213, 0.35);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .waitlist-form input::placeholder { color: var(--mist); }
+
+    #form-msg {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--mist);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 6%;
+      font-size: 0.82rem;
+      color: var(--sage);
+      background: var(--beige);
+    }
+
+    @media (max-width: 820px) {
+      .moodboard-wrap { grid-template-columns: 1fr; }
+      nav a { margin-left: 1rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo-wrap">
+      <img src="logo.png" alt="BRAVALOOP logo" onerror="this.style.display='none'" />
+      <span>BRAVALOOP</span>
+    </a>
+    <nav>
+      <a href="#loops">Loops</a>
+      <a href="#aesthetic">Aesthetic</a>
+      <a href="#waitlist">Join</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="hero.jpg" alt="Costa Brava winter cove" class="hero-bg" onerror="this.style.display='none'" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Winter Edition · Costa Brava</span>
+      <h1>Discover more.<br />Experience Brava.</h1>
+      <p>Slow Mediterranean loops through quiet coves, pine coastal paths, ceramic markets, and winter warmth.</p>
+      <a href="#waitlist" class="btn btn-primary">Request Early Access</a>
+    </div>
+  </section>
+
+  <section id="loops" class="loops-bg">
+    <div class="section-head">
+      <span class="eyebrow">Curated Routes</span>
+      <h2>Three ways to wander the quiet season</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="card-num">01 / Coast</span>
+        <h3>Camins de Ronda</h3>
+        <p>Calm pine-lined trails, empty turquoise coves, and golden winter afternoon light.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">02 / Craft</span>
+        <h3>Ceramics & Villages</h3>
+        <p>Stone alleys, local potters, and traditional weekend markets across the Empordà.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">03 / Table</span>
+        <h3>Catalan Gastronomy</h3>
+        <p>Seasonal coastal dishes, local wine, and unhurried lunches by the sea.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="aesthetic">
+    <div class="moodboard-wrap">
+      <img src="moodboard.jpg" alt="BRAVALOOP winter moodboard" class="moodboard-img" onerror="this.style.display='none'" />
+      <div>
+        <div class="section-head" style="margin-bottom: 1.5rem;">
+          <span class="eyebrow">Visual Identity</span>
+          <h2>Quiet, editorial, Mediterranean</h2>
+        </div>
+        <p>Designed for travelers seeking depth over crowds. Every loop balances raw coastal nature with warm local craftsmanship.</p>
+        <div class="palette">
+          <div class="swatch"><span class="swatch-dot" style="background:#183F46"></span>#183F46</div>
+          <div class="swatch"><span class="swatch-dot" style="background:#668C89"></span>#668C89</div>
+          <div class="swatch"><span class="swatch-dot" style="background:#D5DED5"></span>#D5DED5</div>
+          <div class="swatch"><span class="swatch-dot" style="background:#E9DCC6"></span>#E9DCC6</div>
+          <div class="swatch"><span class="swatch-dot" style="background:#B87955"></span>#B87955</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="waitlist">
+    <h2>Join the first winter beta</h2>
+    <p>Coming soon to iOS. Leave your email to receive early access and our curated seasonal map.</p>
+    <form class="waitlist-form" onsubmit="event.preventDefault(); document.getElementById('form-msg').textContent='Thank you! You are on the BRAVALOOP waitlist.'; this.reset();">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn btn-primary">Join Waitlist</button>
+    </form>
+    <div id="form-msg"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 BRAVALOOP · Costa Brava</p>
+  </footer>
+
+</body>
+</html>
