@@ -366,17 +366,20 @@
     }
 
     .persona-monogram {
-      width: 84px;
-      height: 84px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      background: var(--terracotta);
-      color: #fff;
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--terracotta);
       margin: 0 auto 16px;
+      background: var(--warm-sand);
+    }
+
+    .persona-monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .persona-quote {
@@ -411,7 +414,7 @@
       letter-spacing: 0.06em;
     }
 
-    /* VISUALS: MOODBOARD, HEX, FONTS */
+    /* VISUALS: MOODBOARD, COLOURS, FONTS */
     .visual-identity-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -429,6 +432,10 @@
     .img-panel img {
       border-radius: 12px;
       width: 100%;
+      height: auto;
+      display: block;
+      opacity: 1;
+      visibility: visible;
     }
 
     .img-caption {
@@ -436,39 +443,6 @@
       color: var(--text-muted);
       margin-top: 10px;
       text-align: center;
-    }
-
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .swatch {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid rgba(24, 63, 70, 0.1);
-      text-align: center;
-    }
-
-    .swatch-color {
-      height: 54px;
-    }
-
-    .swatch-info {
-      padding: 8px 4px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--deep-med);
-    }
-
-    .swatch-info span {
-      display: block;
-      font-weight: 400;
-      color: var(--text-muted);
-      font-size: 0.7rem;
     }
 
     /* SHOW DELIVERABLES (APP ICON + LANDING + IG AD) */
@@ -573,6 +547,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .ig-overlay {
@@ -742,9 +717,6 @@
       .hero, .split, .persona-card, .show-grid, .visual-identity-grid {
         grid-template-columns: 1fr;
       }
-      .swatches {
-        grid-template-columns: repeat(3, 1fr);
-      }
       .nav-container {
         flex-wrap: wrap;
         gap: 10px;
@@ -890,7 +862,9 @@
       </div>
       <div class="persona-card">
         <div class="persona-badge">
-          <div class="persona-monogram">GR</div>
+          <div class="persona-monogram">
+            <img src="giulia-rossi.jpg" alt="Giulia Rossi" />
+          </div>
           <h3 style="font-size: 1.6rem;">Giulia Rossi</h3>
           <p style="color: var(--coastal-mist); font-size: 0.92rem;">28 · Milan, Italy · Marketing Specialist</p>
           <p class="persona-quote">“I want to discover places beyond the typical tourist season and experience them like a local.”</p>
@@ -923,7 +897,7 @@
     </div>
   </section>
 
-  <!-- 5. VISUALS (MOODBOARD, COLOURS IMAGE, HEX, FONTS & FINAL LOGO) -->
+  <!-- 5. VISUALS (MOODBOARD, COLOURS IMAGE, FONTS & FINAL LOGO) -->
   <section id="visuals">
     <div class="container">
       <div class="section-header">
@@ -952,29 +926,6 @@
       <div class="img-panel" style="margin-top: 24px;">
         <img src="colours.png" alt="BravaLoop Official Colour Palette" />
         <div class="img-caption">Official Colour Palette · #183F46 · #668C89 · #D5DED5 · #E9DCC6 · #B87955</div>
-      </div>
-
-      <div class="swatches">
-        <div class="swatch">
-          <div class="swatch-color" style="background: #183F46;"></div>
-          <div class="swatch-info">#183F46<span>Deep Med</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="background: #668C89;"></div>
-          <div class="swatch-info">#668C89<span>Sea Green</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="background: #D5DED5;"></div>
-          <div class="swatch-info">#D5DED5<span>Coastal Mist</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="background: #E9DCC6;"></div>
-          <div class="swatch-info">#E9DCC6<span>Warm Sand</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="background: #B87955;"></div>
-          <div class="swatch-info">#B87955<span>Terracotta</span></div>
-        </div>
       </div>
     </div>
   </section>
@@ -1016,7 +967,7 @@
             <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;">
               This entire website delivers the live landing page, complete with the hero, problem &amp; USP, 3-step guide, persona, visuals, CTA and AI process log.
             </p>
-            <img src="landingpage.png" alt="BravaLoop Landing Page Concept Overview" style="border-radius: 14px; border: 1px solid rgba(24,63,70,0.08);" />
+            <img src="landingpage.png" alt="BravaLoop Landing Page Concept Overview" style="width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(24,63,70,0.08);" />
           </div>
         </div>
 
@@ -1233,6 +1184,5 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   </script>
-
 </body>
 </html>
